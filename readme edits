@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veliganio</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a23 0%, #1a1a3e 50%, #0f0f2e 100%);
+            color: #e0e0ff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: rgba(10, 10, 35, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(79, 172, 254, 0.5);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0ff;
+            font-style: italic;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23000" width="1200" height="600"/><path fill="%23111" d="M0 300 Q300 100 600 300 T1200 300 L1200 600 L0 600 Z"/><circle cx="300" cy="200" r="60" fill="%23fff" opacity="0.8"/><circle cx="800" cy="250" r="40" fill="%23fff" opacity="0.6"/><circle cx="1000" cy="180" r="30" fill="%23fff" opacity="0.7"/></svg>') center/cover no-repeat;
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(45deg, rgba(10, 10, 35, 0.7), rgba(30, 30, 80, 0.5));
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #00f2fe;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            color: #ccd6f6;
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .info-card {
+            background: rgba(20, 20, 50, 0.7);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(79, 172, 254, 0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(79, 172, 254, 0.2);
+            border-color: #4facfe;
+        }
+
+        .info-card h3 {
+            color: #4facfe;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card h3::before {
+            content: '▹';
+            color: #00f2fe;
+        }
+
+        .info-card ul {
+            list-style: none;
+        }
+
+        .info-card li {
+            padding: 0.3rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .info-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #00f2fe;
+        }
+
+        /* Quote Section */
+        .quote {
+            background: rgba(10, 10, 35, 0.8);
+            border-left: 5px solid #4facfe;
+            padding: 2rem;
+            margin: 3rem 0;
+            font-style: italic;
+            font-size: 1.4rem;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .quote::before {
+            content: '"';
+            font-size: 4rem;
+            color: #4facfe;
+            float: left;
+            margin-right: 0.5rem;
+            line-height: 1;
+        }
+
+        .quote-author {
+            display: block;
+            margin-top: 1rem;
+            text-align: right;
+            font-weight: bold;
+            color: #00f2fe;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(79, 172, 254, 0.2);
+            color: #a0a0ff;
+        }
+
+        .heart {
+            color: #ff6b6b;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Most of Anime</h1>
+        <p class="subtitle">Japanese anime series</p>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Why i Love Anime?</h2>
+                <p>Anime series are my passion to watch.</p>
+            
+            </div>
+        </section>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>The Fragant Flower blooms of dignity</h3>
+                <ul>
+                    <li>Kaoroku Waguri and Rintarro tsumugi</li>
+                    <li>Romantic Series</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>Demon Slayer</h3>
+                <ul>
+                    <li>Tanjiro Kamado</li>
+                    <li>Nezuko Kamado</li>
+                </ul>
+            </div>
+
+        <div style="text-align: center; margin: 3rem 0;">
+            <p style="font-size: 1.2rem; color: #ccd6f6;">
+              
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made with <span class="heart">♥</span> • Inspired by the future we might actually live in</p>
+    </footer>
+</body>
+</html>
